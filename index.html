@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecSheet — SEC EDGAR to Clean Excel (.xlsx) Chrome Extension</title>
+  <style>
+    :root { --navy: #0b1324; --navy2: #1e3a5f; --green: #059669; --mint: #34d399; --slate: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color: #0f172a; line-height: 1.6; background: #ffffff; }
+    header { background: linear-gradient(135deg, #0b1324 0%, #1e3a5f 100%); color: #fff; padding: 20px 24px 72px; }
+    .container { max-width: 980px; margin: 0 auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .badge { background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.45); color: #6ee7b7; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 20px; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: #fff; }
+    .hero h1 { font-size: 42px; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; max-width: 720px; margin: 16px 0 18px; }
+    .hero h1 span { color: var(--mint); }
+    .hero p { font-size: 18px; color: #cbd5e1; max-width: 640px; margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 9px; font-weight: 700; font-size: 15px; text-decoration: none; }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: #fff; }
+    section { padding: 56px 24px; }
+    h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; color: #0f172a; }
+    .sub { color: var(--slate); margin-bottom: 32px; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { border: 1px solid var(--border); border-radius: 14px; padding: 24px; background: #fff; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; color: #0f172a; }
+    .card p { font-size: 14.5px; color: var(--slate); }
+    .pricing-bg { background: #f8fafc; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .price-card { border: 1px solid var(--border); border-radius: 14px; padding: 26px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border: 2px solid var(--green); box-shadow: 0 12px 30px rgba(5,150,105,0.08); }
+    .price { font-size: 34px; font-weight: 800; margin: 10px 0 4px; color: #0f172a; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--slate); }
+    .ul { list-style: none; margin: 16px 0 22px; font-size: 14px; color: #334155; }
+    .ul li { margin-bottom: 8px; }
+    .ul li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .legal { background: #ffffff; }
+    .legal-box { border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin-bottom: 18px; background: #f8fafc; }
+    .legal-box h3 { font-size: 16px; margin-bottom: 8px; color: var(--navy2); }
+    .legal-box p, .legal-box li { font-size: 14px; color: #334155; margin-bottom: 6px; }
+    footer { background: #0b1324; color: #94a3b8; padding: 32px 24px; font-size: 13.5px; }
+    footer a { color: #cbd5e1; text-decoration: none; margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">SecSheet <span class="badge">by SecSheet Labs</span></div>
+        <div>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#terms">Terms</a>
+          <a href="#refund">Refund Policy</a>
+          <a href="https://liujiayi7-vic.github.io/secsheet-privacy/">Privacy</a>
+        </div>
+      </nav>
+      <div class="hero">
+        <span class="badge">Chrome Extension for Financial Analysts &amp; Investors</span>
+        <h1>Export SEC EDGAR 10-K &amp; 10-Q Filings to <span>Clean Excel</span> in 1 Click</h1>
+        <p>Convert messy SEC HTML and Inline XBRL tables into formula-ready multi-sheet Excel (.xlsx) workbooks with automatic accounting math reconciliation, instant KPI ratios, and optional AI red-flag briefs.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/jbmgjamjdfbnjipkoebmbbbaoeihiegi">Install Chrome Extension</a>
+          <a class="btn btn-outline" href="#pricing">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <h2>Built for Real Financial Modeling Workflows</h2>
+      <p class="sub">No broken columns, no split "$" cells, and no text-formatted numbers that break =SUM().</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Standardized SEC XBRL Extraction</h3>
+          <p>Automatically reads SEC <code>FilingSummary.xml</code> on both classic HTML and Inline XBRL (<code>/ix?doc=</code>) pages to list Income Statements, Balance Sheets, Cash Flows, and Notes cleanly.</p>
+        </div>
+        <div class="card">
+          <h3>Automatic Math Reconciliation</h3>
+          <p>Cross-checks reported Total rows against their line items before export and writes a dedicated <strong>Summary &amp; Audit</strong> tab into every Excel workbook.</p>
+        </div>
+        <div class="card">
+          <h3>Instant Ratios &amp; AI Red-Flag Scan</h3>
+          <p>Computes Revenue YoY Growth, Gross/Operating/Net Margins, Free Cash Flow, and Liabilities/Assets locally, plus optional AI forensic red-flag briefs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing-bg">
+    <div class="container">
+      <h2>Simple, Transparent Pricing</h2>
+      <p class="sub">Start free in Chrome. Upgrade anytime for unlimited full-filing workbooks and hosted AI analysis. Payments &amp; global taxes are securely handled by our Merchant of Record, Creem.</p>
+      <div class="grid-3">
+        <div class="price-card">
+          <div>
+            <h3>Starter Free</h3>
+            <div class="price">$0 <span>/ forever</span></div>
+            <ul class="ul">
+              <li>Core SEC EDGAR to Excel (.xlsx) &amp; CSV export</li>
+              <li>Formula-ready numbers &amp; accounting formatting</li>
+              <li>Automatic math reconciliation &amp; KPI ratios</li>
+              <li>100% local in-browser processing</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" style="text-align:center;background:#1e3a5f;" href="https://chromewebstore.google.com/detail/jbmgjamjdfbnjipkoebmbbbaoeihiegi">Get Started Free</a>
+        </div>
+        <div class="price-card featured">
+          <div>
+            <h3>SecSheet Pro Monthly</h3>
+            <div class="price">$9.90 <span>/ month</span></div>
+            <ul class="ul">
+              <li>Unlimited daily multi-sheet Excel exports</li>
+              <li>Export entire 10-K/10-Q workbooks (all Notes &amp; Schedules)</li>
+              <li>Hosted AI Filing Brief &amp; accounting red-flag scan</li>
+              <li>Cancel anytime; instant License Key delivery</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" style="text-align:center;" href="mailto:liujiayi347846742@gmail.com?subject=SecSheet%20Pro%20Inquiry">Upgrade to Pro</a>
+        </div>
+        <div class="price-card">
+          <div>
+            <h3>SecSheet Pro Lifetime</h3>
+            <div class="price">$29 <span>/ one-time</span></div>
+            <ul class="ul">
+              <li>One-time payment — no recurring subscription</li>
+              <li>Unlimited full 10-K/10-Q multi-sheet exports forever</li>
+              <li>All future Excel formatting &amp; ratio updates</li>
+              <li>BYOK AI Red-Flag Briefs included</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" style="text-align:center;background:#0f172a;" href="mailto:liujiayi347846742@gmail.com?subject=SecSheet%20Lifetime%20Inquiry">Get Lifetime Access</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="legal">
+    <div class="container">
+      <h2 id="terms">Terms of Service &amp; Refund Policy</h2>
+      <p class="sub">Published by SecSheet Labs · Support: liujiayi347846742@gmail.com</p>
+
+      <div class="legal-box">
+        <h3>Terms of Service</h3>
+        <p>SecSheet is a browser productivity software tool that formats publicly available SEC EDGAR filings into spreadsheets. By installing or purchasing a license for SecSheet, you agree to use the extension for lawful personal or commercial research workflows.</p>
+        <p><strong>Financial Disclaimer:</strong> SecSheet is strictly a data formatting and productivity utility. Nothing produced by SecSheet or its optional AI summary feature constitutes financial, investment, accounting, tax, or legal advice.</p>
+        <p><strong>License Delivery:</strong> Upon purchasing a Pro subscription or Lifetime license through our Merchant of Record (Creem), a digital License Key is delivered immediately to your email to unlock Pro features inside the Chrome extension.</p>
+      </div>
+
+      <div class="legal-box" id="refund">
+        <h3>14-Day Refund Policy</h3>
+        <p>We want you to be completely satisfied with SecSheet Pro. If the extension does not work as expected on your SEC EDGAR workflows, you may request a <strong>full 100% refund within 14 days of purchase</strong>—no hassle.</p>
+        <p>To request a refund or cancel a subscription, email <strong>liujiayi347846742@gmail.com</strong> with your order email or license key, or use the self-service billing portal link in your Creem receipt email. Approved refunds are processed back to your original payment method within 5–10 business days.</p>
+      </div>
+
+      <div class="legal-box">
+        <h3>Privacy Policy</h3>
+        <p>Core table parsing, math verification, and .xlsx workbook generation run 100% locally inside your browser. Read our full <a href="https://liujiayi7-vic.github.io/secsheet-privacy/">Privacy Policy here</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px;"><strong>SecSheet Labs</strong> — SEC EDGAR Financial Productivity Software</div>
+      <div>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#refund">Refund Policy</a>
+        <a href="https://liujiayi7-vic.github.io/secsheet-privacy/">Privacy Policy</a>
+        <span>Contact: liujiayi347846742@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+</body>
+  </html>

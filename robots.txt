@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://secsheet.liujiayi.org/sitemap.xml
